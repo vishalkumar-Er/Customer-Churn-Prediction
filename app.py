@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import joblib
@@ -56,10 +58,12 @@ st.markdown("""
 # ==========================================
 # 2. Load the Trained Model
 # ==========================================
+MODEL_PATH = Path(__file__).resolve().parent / "model" / "churn_model.pkl"
+
 @st.cache_resource
 def load_model():
     try:
-        return joblib.load("model/churn_model.pkl")
+        return joblib.load(MODEL_PATH)
     except Exception:
         return None
 
@@ -143,7 +147,7 @@ st.markdown("---")
 if st.button("🚀 Predict Customer Churn"):
     
     if model is None:
-        st.error("⚠️ Model file 'model/churn_model.pkl' not found. Please verify the folder structure.")
+        st.error(f"⚠️ Model file not found at {MODEL_PATH}. Please verify the folder structure and restart the app.")
     else:
         # Prepare input data with numerical encoding for the Machine Learning Model
         input_data = pd.DataFrame([[
